@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KGN హైదరాబాద్ పాన్ సెంటర్ — Menu &amp; AR</title>
+<meta name="theme-color" content="#0D2B1F">
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  :root {
+    --green: #123526; --green-deep: #0D2B1F; --green-soft: #1A4633;
+    --gold: #C9A855; --gold-dark: #B99441; --gold-bright: #D8B65C;
+    --ivory: #F7F1E3; --ivory-dim: #E9DFC6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: radial-gradient(ellipse at 50% 0%, var(--green-soft) 0%, var(--green) 45%, var(--green-deep) 100%);
+    color: var(--ivory);
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100dvh;
+    padding: 20px 16px calc(24px + env(safe-area-inset-bottom));
+    max-width: 640px; margin: 0 auto;
+  }
+  header { text-align: center; margin-bottom: 6px; }
+  .kgn { font-size: 11px; letter-spacing: 0.6em; text-indent: 0.6em; color: var(--gold); }
+  h1 {
+    font-family: 'Noto Serif Telugu', Georgia, serif;
+    font-size: clamp(22px, 6vw, 30px); color: var(--ivory);
+    margin-top: 4px; line-height: 1.5; font-weight: 700;
+  }
+  .rule { width: 130px; height: 10px; margin: 6px auto 2px; display: block; }
+  .tagline {
+    text-align: center; font-family: 'Noto Serif Telugu', Georgia, serif;
+    color: var(--gold); font-size: 14px; margin-bottom: 18px; line-height: 1.6;
+  }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 0.4em; text-indent: 0.4em;
+    color: var(--gold); text-align: center; margin: 6px 0 12px;
+  }
+
+  .menu { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .item {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(201,168,85,0.07);
+    border: 1px solid rgba(201,168,85,0.45);
+    border-radius: 14px; padding: 12px;
+  }
+  .item img {
+    width: 92px; height: 74px; object-fit: cover;
+    border-radius: 8px; border: 1px solid var(--gold-dark);
+    flex: 0 0 auto;
+  }
+  .item .d { flex: 1 1 auto; min-width: 0; }
+  .item .n-te { font-family: 'Noto Serif Telugu', Georgia, serif; font-size: 16px; color: var(--ivory); line-height: 1.5; }
+  .item .n-en { font-size: 12px; color: var(--ivory-dim); letter-spacing: 0.08em; margin-top: 1px; }
+  .item .p { font-size: 14px; color: var(--gold-bright); margin-top: 4px; }
+  .arbtn {
+    flex: 0 0 auto; border: none; cursor: pointer;
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold-dark));
+    color: #14301F; font-family: Georgia, serif; font-weight: 700;
+    font-size: 12.5px; padding: 10px 13px; border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  }
+
+  /* AR viewer overlay */
+  .overlay {
+    position: fixed; inset: 0; display: none;
+    background: rgba(8, 20, 14, 0.96); z-index: 50;
+    flex-direction: column; align-items: center;
+    padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+  }
+  .overlay.open { display: flex; }
+  .ov-top { width: 100%; max-width: 560px; display: flex; justify-content: space-between; align-items: center; }
+  .ov-title { font-family: 'Noto Serif Telugu', Georgia, serif; font-size: 17px; color: var(--ivory); }
+  .close {
+    background: none; border: 1px solid var(--gold); color: var(--gold);
+    border-radius: 999px; width: 34px; height: 34px; font-size: 16px; cursor: pointer;
+  }
+  model-viewer {
+    width: 100%; max-width: 560px; flex: 1 1 auto; min-height: 300px;
+    --poster-color: transparent; margin-top: 8px;
+  }
+  .ar-cta {
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold-dark));
+    color: #14301F; font-weight: 700; font-size: 16px;
+    padding: 13px 30px; border: none; border-radius: 999px;
+    font-family: Georgia, serif; box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
+  .hint { font-size: 12.5px; color: var(--ivory-dim); font-style: italic; margin-top: 8px; }
+
+  .actions { display: flex; gap: 12px; margin-top: 20px; }
+  .actions a {
+    flex: 1; text-decoration: none; color: var(--ivory); text-align: center;
+    border: 1px solid var(--gold); border-radius: 12px;
+    padding: 12px 8px; font-size: 14.5px; background: rgba(201,168,85,0.08);
+  }
+  .actions a span { display: block; font-size: 10.5px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 3px; }
+  .sitelink { text-align: center; margin-top: 16px; }
+  .sitelink a { color: var(--gold); font-size: 13.5px; }
+  footer { text-align: center; font-size: 12px; color: var(--ivory-dim); margin-top: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kgn">K G N</div>
+  <h1>హైదరాబాద్ పాన్ సెంటర్</h1>
+  <svg class="rule" viewBox="0 0 130 10"><g fill="#B99441"><rect x="0" y="4.4" width="52" height="1.2"/><rect x="78" y="4.4" width="52" height="1.2"/><rect x="61" y="1" width="8" height="8" transform="rotate(45 65 5)"/></g></svg>
+  <div class="tagline">అన్ని శుభకార్యాలకు సేవలు అందిస్తాము</div>
+</header>
+
+<div class="section-label">మా ప్రత్యేకతలు · OUR SPECIALS</div>
+
+<div class="menu" id="menu"></div>
+
+<div class="actions">
+  <a href="tel:+919849114175"><span>CALL &amp; ORDER</span>+91-9849114175</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=KGN+Hyderabad+Pan+Center+Subhash+Road+Anantapur"><span>DIRECTIONS</span>సుభాష్ రోడ్, అనంతపురం</a>
+</div>
+
+<div class="sitelink"><a href="https://hydpancenter-vj8.caffeine.xyz/">Visit our full website →</a></div>
+
+<footer>Beside Ruchi's Restaurant, Opp. to Govind Reddy Petrol Bunk,<br>Subhash Road, Anantapur</footer>
+
+<!-- AR viewer overlay -->
+<div class="overlay" id="overlay">
+  <div class="ov-top">
+    <div class="ov-title" id="ovTitle"></div>
+    <button class="close" onclick="closeAR()">✕</button>
+  </div>
+  <model-viewer id="mv"
+    alt="KGN product in AR"
+    ar ar-modes="webxr scene-viewer quick-look"
+    ar-placement="floor"
+    camera-controls auto-rotate
+    shadow-intensity="1" exposure="1.05">
+    <button slot="ar-button" class="ar-cta">ప్రత్యక్షంగా వీక్షించండి · View in AR</button>
+  </model-viewer>
+  <div class="hint">వేలితో తిప్పి చూడండి · Drag to rotate</div>
+</div>
+
+<script>
+// ============ PRODUCT LIST ============
+// To add a product: add one line here, and put its
+// photo (.jpg), model (.glb) and iPhone model (.usdz) in this folder.
+const PRODUCTS = [
+  { nameTe: "బనారసీ మీఠా",        nameEn: "Banarasi Meetha",     price: "", img: "banarasi.jpg",  glb: "banarasi.glb",  usdz: "banarasi.usdz" },
+  { nameTe: "చాక్లెట్ పాన్",       nameEn: "Chocolate Pan",       price: "", img: "chocolate.jpg", glb: "chocolate.glb", usdz: "chocolate.usdz" },
+  { nameTe: "ఖజూర్ పాన్",          nameEn: "Khajur Pan",          price: "", img: "khajur.jpg",    glb: "khajur.glb",    usdz: "khajur.usdz" },
+  { nameTe: "రామ్‌ప్యారీ పాన్",     nameEn: "Rampyari Pan",        price: "", img: "rampyari.jpg",  glb: "rampyari.glb",  usdz: "rampyari.usdz" },
+  { nameTe: "స్పెషల్ చందన్ పాన్",   nameEn: "Special Chandan Pan", price: "", img: "chandan.jpg",   glb: "chandan.glb",   usdz: "chandan.usdz" },
+  { nameTe: "స్వీట్ పాన్",          nameEn: "Sweet Pan",           price: "", img: "sweet.jpg",     glb: "sweet.glb",     usdz: "sweet.usdz" },
+  { nameTe: "సిగ్నేచర్ స్వీట్ పాన్", nameEn: "Signature Sweet Paan", price: "", img: "poster.jpg",   glb: "paan.glb",      usdz: "paan.usdz" },
+  // Prices: put e.g. "₹50" inside price: "" and it will appear automatically.
+];
+
+const menu = document.getElementById('menu');
+PRODUCTS.forEach((p, i) => {
+  const el = document.createElement('div');
+  el.className = 'item';
+  el.innerHTML = `
+    <img src="${p.img}" alt="${p.nameEn}" loading="lazy" onclick="openAR(${i})" onerror="imgRetry(this)">
+    <div class="d">
+      <div class="n-te">${p.nameTe}</div>
+      <div class="n-en">${p.nameEn}</div>
+      ${p.price ? `<div class="p">${p.price}</div>` : ``}
+    </div>
+    <button class="arbtn" onclick="launchAR(${i})">AR<br>వీక్షణ</button>`;
+  menu.appendChild(el);
+});
+
+function imgRetry(el) {
+  const n = (+el.dataset.r || 0) + 1;
+  if (n > 2) return;
+  el.dataset.r = n;
+  setTimeout(() => { el.src = el.src.split('?')[0] + '?r=' + Date.now(); }, 1200 * n);
+}
+
+const overlay = document.getElementById('overlay');
+const mv = document.getElementById('mv');
+function openAR(i) {          // 3D preview (tap on the product photo)
+  const p = PRODUCTS[i];
+  document.getElementById('ovTitle').textContent = p.nameTe;
+  mv.src = p.glb;
+  mv.setAttribute('ios-src', p.usdz);
+  mv.setAttribute('poster', p.img);
+  overlay.classList.add('open');
+}
+function closeAR() { overlay.classList.remove('open'); }
+
+// Direct AR: uses the fast in-browser engine with the preloaded model.
+// Opens the viewer and auto-enters AR as soon as the model is ready.
+function launchAR(i) {
+  openAR(i);
+  const go = () => { if (mv.canActivateAR) mv.activateAR(); };
+  if (mv.loaded) { go(); }
+  else { mv.addEventListener('load', go, { once: true }); }
+}
+
+// Quietly pre-download every model right after the page renders,
+// so AR starts from the phone's cache instead of the network.
+window.addEventListener('load', () => {
+  const warm = () => PRODUCTS.forEach(p => {
+    fetch(p.glb).catch(()=>{});
+    fetch(p.usdz).catch(()=>{});
+  });
+  ('requestIdleCallback' in window) ? requestIdleCallback(warm) : setTimeout(warm, 1500);
+});
+</script>
+
+</body>
+</html>
