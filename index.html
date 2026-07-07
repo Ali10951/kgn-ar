@@ -110,7 +110,7 @@
   <div class="tagline">అన్ని శుభకార్యాలకు సేవలు అందిస్తాము</div>
 </header>
 
-<div class="section-label">OUR SPECIALS · AR MENU</div>
+<div class="section-label">మా ప్రత్యేకతలు · OUR SPECIALS</div>
 
 <div class="menu" id="menu"></div>
 
@@ -135,9 +135,9 @@
     ar-placement="floor"
     camera-controls auto-rotate
     shadow-intensity="1" exposure="1.05">
-    <button slot="ar-button" class="ar-cta">📸 మీ గదిలో చూడండి · View in AR</button>
+    <button slot="ar-button" class="ar-cta">ప్రత్యక్షంగా వీక్షించండి · View in AR</button>
   </model-viewer>
-  <div class="hint">వేలితో తిప్పండి · Rotate with your finger, then tap the gold button</div>
+  <div class="hint">వేలితో తిప్పి చూడండి · Drag to rotate</div>
 </div>
 
 <script>
@@ -160,19 +160,19 @@ PRODUCTS.forEach((p, i) => {
   const el = document.createElement('div');
   el.className = 'item';
   el.innerHTML = `
-    <img src="${p.img}" alt="${p.nameEn}">
+    <img src="${p.img}" alt="${p.nameEn}" onclick="openAR(${i})">
     <div class="d">
       <div class="n-te">${p.nameTe}</div>
       <div class="n-en">${p.nameEn}</div>
       ${p.price ? `<div class="p">${p.price}</div>` : ``}
     </div>
-    <button class="arbtn" onclick="openAR(${i})">AR లో<br>చూడండి</button>`;
+    <button class="arbtn" onclick="launchAR(${i})">AR<br>వీక్షణ</button>`;
   menu.appendChild(el);
 });
 
 const overlay = document.getElementById('overlay');
 const mv = document.getElementById('mv');
-function openAR(i) {
+function openAR(i) {          // 3D preview (tap on the product photo)
   const p = PRODUCTS[i];
   document.getElementById('ovTitle').textContent = p.nameTe;
   mv.src = p.glb;
@@ -181,6 +181,28 @@ function openAR(i) {
   overlay.classList.add('open');
 }
 function closeAR() { overlay.classList.remove('open'); }
+
+// Hidden per-product launchers: lets the menu button jump straight to the
+// phone camera (Scene Viewer on Android, Quick Look on iPhone) in one tap.
+const pad = document.createElement('div');
+pad.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden';
+document.body.appendChild(pad);
+PRODUCTS.forEach((p, i) => {
+  const m = document.createElement('model-viewer');
+  m.id = 'launch-' + i;
+  m.setAttribute('src', p.glb);
+  m.setAttribute('ios-src', p.usdz);
+  m.setAttribute('ar', '');
+  m.setAttribute('ar-modes', 'scene-viewer quick-look');
+  m.setAttribute('reveal', 'manual');
+  m.style.cssText = 'width:1px;height:1px';
+  pad.appendChild(m);
+});
+function launchAR(i) {        // direct AR (the gold menu button)
+  const l = document.getElementById('launch-' + i);
+  if (l && l.canActivateAR) { l.activateAR(); }
+  else { openAR(i); }         // desktops / unsupported phones: show 3D preview
+}
 </script>
 
 </body>
