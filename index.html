@@ -182,27 +182,24 @@ function openAR(i) {          // 3D preview (tap on the product photo)
 }
 function closeAR() { overlay.classList.remove('open'); }
 
-// Hidden per-product launchers: lets the menu button jump straight to the
-// phone camera (Scene Viewer on Android, Quick Look on iPhone) in one tap.
-const pad = document.createElement('div');
-pad.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden';
-document.body.appendChild(pad);
-PRODUCTS.forEach((p, i) => {
-  const m = document.createElement('model-viewer');
-  m.id = 'launch-' + i;
-  m.setAttribute('src', p.glb);
-  m.setAttribute('ios-src', p.usdz);
-  m.setAttribute('ar', '');
-  m.setAttribute('ar-modes', 'scene-viewer quick-look');
-  m.setAttribute('reveal', 'manual');
-  m.style.cssText = 'width:1px;height:1px';
-  pad.appendChild(m);
-});
-function launchAR(i) {        // direct AR (the gold menu button)
-  const l = document.getElementById('launch-' + i);
-  if (l && l.canActivateAR) { l.activateAR(); }
-  else { openAR(i); }         // desktops / unsupported phones: show 3D preview
+// Direct AR: uses the fast in-browser engine with the preloaded model.
+// Opens the viewer and auto-enters AR as soon as the model is ready.
+function launchAR(i) {
+  openAR(i);
+  const go = () => { if (mv.canActivateAR) mv.activateAR(); };
+  if (mv.loaded) { go(); }
+  else { mv.addEventListener('load', go, { once: true }); }
 }
+
+// Quietly pre-download every model right after the page renders,
+// so AR starts from the phone's cache instead of the network.
+window.addEventListener('load', () => {
+  const warm = () => PRODUCTS.forEach(p => {
+    fetch(p.glb).catch(()=>{});
+    fetch(p.usdz).catch(()=>{});
+  });
+  ('requestIdleCallback' in window) ? requestIdleCallback(warm) : setTimeout(warm, 1500);
+});
 </script>
 
 </body>
